@@ -2,330 +2,153 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Syed Mohammad Huzaifa</title>
-<style>
-  :root {
-    --paper: #f7f4ee;
-    --ink: #1c1a16;
-    --ink-soft: #57524a;
-    --rule: #d8d2c4;
-    --accent: #a8461f;
-    --table-line: #c9c2b0;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Charter, serif;
-    font-size: 17px;
-    line-height: 1.6;
-  }
-  code, .mono, nav, .meta, .status, .table-label, footer {
-    font-family: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
-
-  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
-
-  header { border-bottom: 3px solid var(--ink); padding: 22px 0 16px; }
-  nav.wrap {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 10px 22px;
-    font-size: 0.85rem;
-  }
-  nav a { color: var(--ink); text-decoration: none; }
-  nav a:hover { color: var(--accent); }
-  nav .who { font-weight: 700; letter-spacing: -0.02em; }
-  nav .navlinks { display: flex; gap: 18px; flex-wrap: wrap; }
-  nav .navlinks span.sep { color: var(--rule); }
-
-  .status {
-    font-size: 0.82rem;
-    color: var(--ink-soft);
-    padding: 10px 0 0;
-  }
-  .status::before { content: "> "; color: var(--accent); }
-
-  main.wrap { padding-top: 40px; }
-
-  h1 {
-    font-family: Georgia, serif;
-    font-size: 2.1rem;
-    line-height: 1.2;
-    margin: 0 0 14px;
-    letter-spacing: -0.01em;
-  }
-  .lede {
-    color: var(--ink-soft);
-    font-size: 1.08rem;
-    max-width: 54ch;
-    margin: 0 0 36px;
-  }
-
-  section { padding: 46px 0; border-top: 1px solid var(--rule); }
-  section:first-of-type { border-top: none; padding-top: 0; }
-
-  .section-label {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--accent);
-    margin: 0 0 22px;
-  }
-
-  h2.case-title {
-    font-family: Georgia, serif;
-    font-size: 1.5rem;
-    margin: 0 0 4px;
-  }
-  .case-meta {
-    font-size: 0.82rem;
-    color: var(--ink-soft);
-    margin-bottom: 26px;
-  }
-
-  h3.beat {
-    font-size: 0.95rem;
-    font-weight: 700;
-    margin: 26px 0 10px;
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-  }
-  h3.beat .num {
-    font-family: "IBM Plex Mono", monospace;
-    color: var(--accent);
-    font-size: 0.85rem;
-  }
-  .beat-body p { margin: 0 0 10px; }
-  .beat-body ul { margin: 0 0 10px; padding-left: 20px; }
-  .beat-body li { margin-bottom: 7px; }
-
-  table.results {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 18px 0 22px;
-    font-size: 0.85rem;
-  }
-  table.results caption {
-    text-align: left;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-soft);
-    margin-bottom: 8px;
-  }
-  table.results th, table.results td {
-    text-align: left;
-    padding: 7px 12px 7px 0;
-    border-bottom: 1px solid var(--table-line);
-  }
-  table.results th {
-    font-weight: 700;
-    color: var(--ink-soft);
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-  table.results td.num { font-family: "IBM Plex Mono", monospace; }
-  table.results tr:last-child td { border-bottom: none; }
-
-  .callout {
-    border-left: 3px solid var(--accent);
-    padding: 4px 0 4px 16px;
-    margin: 20px 0 0;
-    color: var(--ink-soft);
-    font-size: 0.95rem;
-  }
-  .callout strong { color: var(--ink); }
-
-  .project { padding: 0 0 26px; margin-bottom: 26px; border-bottom: 1px dotted var(--rule); }
-  .project:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-  .project h3 { font-family: Georgia, serif; font-size: 1.15rem; margin: 0 0 2px; }
-  .project .meta { font-size: 0.78rem; color: var(--ink-soft); margin: 0 0 8px; }
-  .project p { margin: 0 0 8px; }
-  .project .links { font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; display: flex; gap: 16px; flex-wrap: wrap; }
-  .project .links a, .beat-body a, .lede a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
-
-  .about-text { max-width: 58ch; }
-
-  footer {
-    border-top: 3px solid var(--ink);
-    padding: 24px 0 60px;
-    margin-top: 10px;
-  }
-  footer .wrap {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-size: 0.78rem;
-    color: var(--ink-soft);
-  }
-  footer a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px dotted var(--rule); }
-  footer a:hover { color: var(--accent); border-color: var(--accent); }
-  footer .flinks { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
-  .verified {
-    color: var(--accent);
-  }
-  .fillin { background: #f3d9c9; padding: 0 3px; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syed Mohammad Huzaifa, ML and AI engineer</title>
+<meta name="description" content="Final-year CS (AI) student at NED University, Karachi. I build ML and LLM systems and test them against a baseline.">
+<meta property="og:title" content="Syed Mohammad Huzaifa, ML and AI engineer">
+<meta property="og:description" content="ML and LLM systems, tested against a baseline. Final-year CS (AI), NED University, Karachi.">
+<meta property="og:image" content="https://huzaifaguru.github.io/img/og.png">
+<meta property="og:url" content="https://huzaifaguru.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d3bd1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d3bd1'/%3E%3Cpath d='M32 0v32H10C22 24 8 12 22 0z' fill='%23cf3a14'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#work">Skip to projects</a>
 
-<header>
-  <nav class="wrap">
-    <a href="#top" class="who">S. M. Huzaifa</a>
-    <div class="navlinks">
-      <a href="#work">work</a><span class="sep">/</span>
-      <a href="#projects">projects</a><span class="sep">/</span>
-      <a href="https://github.com/huzaifaguru">github</a><span class="sep">/</span>
-      <a href="#about">about</a><span class="sep">/</span>
-      <a href="mailto:mohammadhuzaifa699@gmail.com">email</a><span class="sep">/</span>
-      <a href="https://www.linkedin.com/in/syed-mohammad-huzaifa/">linkedin</a><span class="sep">/</span>
-      <a href="resume.pdf">resume</a>
-    </div>
+<header class="hero" id="top">
+  <canvas id="field" aria-label="A small neural network learning to separate blue and orange points. Click to add points."></canvas>
+  <nav aria-label="Main">
+    <a class="logo" href="#top">huzaifa</a>
+    <div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="resume.pdf">Resume</a></div>
   </nav>
-</header>
-
-<main class="wrap" id="top">
-
-  <h1>I check whether the model actually earns its keep before I recommend it.</h1>
-  <p class="lede">BSCS (Artificial Intelligence), NED University. I build ML systems end to end, from fraud detection on IBM LinuxONE to football forecasting tested against the bookmakers. Below: my FlyRank internship case study, then <a href="#projects">the rest of my projects</a>.</p>
-  <p class="status">reachable by <a href="mailto:mohammadhuzaifa699@gmail.com">email</a> · resume below</p>
-
-  <section id="work">
-    <p class="section-label">01 — case study</p>
-
-    <h2 class="case-title">Click-decay scoring for FlyRank</h2>
-    <p class="case-meta">FlyRank ML Internship — Lane 4, CTR / Engagement Opportunity Scoring</p>
-
-    <h3 class="beat"><span class="num">§1</span> the problem</h3>
-    <div class="beat-body">
-      <p>FlyRank tracks 11,119 pages across 28 clients. Reviewing all of them by hand to catch underperformers would take about eleven years. Some pages keep their search rank but still lose clicks compared with other pages getting the same exposure — a decline nobody notices because the rank never moves. The task: find those pages without a human reading through all 11,119.</p>
-    </div>
-
-    <h3 class="beat"><span class="num">§2</span> what I did</h3>
-    <div class="beat-body">
-      <ul>
-        <li>Built a baseline first, not a model: a hand-written rule that ranks each page against the median click-through rate of pages with similar impression volume, scores the shortfall, and weights it by log impression volume.</li>
-        <li>Tested four learned models against that rule — logistic regression, a depth-3 decision tree, random forest, gradient boosting — instead of assuming a model would win by default.</li>
-        <li>Validated with client-grouped 5-fold cross-validation on 8,825 pseudonymized pages and 44 features, instead of random splits. Random splits underestimated uncertainty by 1.9× to 2.8×, so the weaker statistical power was the honest trade to make.</li>
-        <li>Dropped 90-day CTR aggregates overlapping the outcome window and excluded outcome/production flags, so the model couldn't see the answer before making the call.</li>
-      </ul>
-    </div>
-
-    <h3 class="beat"><span class="num">§3</span> what came of it</h3>
-    <div class="beat-body">
-      <table class="results">
-        <caption>rule vs. best model, at the cutoffs that matter</caption>
-        <tr><th>metric</th><th>rule</th><th>best model</th></tr>
-        <tr><td>precision@10</td><td class="num">1.000</td><td class="num">0.900</td></tr>
-        <tr><td>precision@50</td><td class="num">0.920</td><td class="num">0.920</td></tr>
-        <tr><td>AUC</td><td class="num">0.803</td><td class="num">0.837 (logistic)</td></tr>
-      </table>
-      <ul>
-        <li>Zero of four models beat the rule at K=50. Left alone, the depth-3 tree re-derived the rule's own logic.</li>
-        <li>Where the models earned their place: reaching 44 of 6,053 low-volume pages the rule structurally couldn't see — it flagged zero of them.</li>
-        <li>42% of flagged pages recover on their own within 30 days, no fix applied — which is why this project attaches no value estimate to any fix.</li>
-      </ul>
-      <p class="callout"><strong>Directional, not decisive:</strong> rule and model are statistically indistinguishable on precision. The model's real value is reach into low-volume pages. The 42% baseline recovery rate means this is a triage tool, not a fix-and-measure pipeline.</p>
-    </div>
-  </section>
-
-  <section id="projects">
-    <p class="section-label">02 — selected projects</p>
-
-    <div class="project">
-      <h3>IronShield: real-time fraud &amp; mule-account detection</h3>
-      <p class="meta">IBM Z Datathon 2026 · team lead · XGBoost · TreeSHAP · LinuxONE (s390x)</p>
-      <p>Scores every payment before the money moves, flags mule rings from a live transaction graph, and explains each alert in plain English. Account IDs are pseudonymized with HMAC-SHA256 before analysis. On a time-ordered held-out split: 96.3% precision, 92.1% recall, 19/19 mule rings caught, 0.087 ms median decision time. The data is synthetic, so these numbers show the system works end to end. They aren't a real-bank result.</p>
-      <p class="links"><a href="https://github.com/huzaifaguru/ironshield">code</a><a href="https://youtu.be/wgZrbunfb3k">demo video</a></p>
-    </div>
-
-    <div class="project">
-      <h3>Premier League match outcome predictor</h3>
-      <p class="meta">Python · XGBoost · Dixon-Coles · walk-forward CV · Streamlit</p>
-      <p>Models from logistic regression to a time-decayed Dixon-Coles goals model, trained on 26 seasons and tested once on 1,140 held-out matches against the bookmakers' own forecast. The best model reaches log loss 0.976 against the bookmaker's 0.966, a statistically clear gap, so no model is as accurate as the professional forecast. An Elo-only model comes within 0.006 of the full 65-input model.</p>
-      <p class="links"><a href="https://github.com/huzaifaguru/premier-league-match-predictor">code</a><a href="https://premier-league-match-predictor-b.streamlit.app/">live app</a></p>
-    </div>
-
-    <div class="project">
-      <h3>Supreme Court of Pakistan judgment analytics</h3>
-      <p class="meta">Python · pdfplumber · Pandas · scikit-learn</p>
-      <p>Turned ~1,200 raw judgment PDFs into a 25-field table using hand-written regex extraction. Auditing my first pass showed its 94% accuracy just reflected the majority class, so I rebuilt everything after extraction: proper deduplication (1,189 rows down to 1,041 cases), no fake "unknown" labels, and a classifier measured against a majority-class baseline. Includes an interactive dashboard and a similar-case search.</p>
-      <p class="links"><a href="https://github.com/huzaifaguru/pk-judgment-analytics">code</a><a href="https://huzaifaguru.github.io/pk-judgment-analytics/">live dashboard</a></p>
-    </div>
-
-    <div class="project">
-      <h3>Formal verification of a neural network</h3>
-      <p class="meta">CT-354 Machine Learning, NED · 3-person team · PyTorch · PuLP/CBC MILP</p>
-      <p>Implemented the SHERLOCK algorithm (Dutta et al., 2018) to prove guaranteed output bounds for a ReLU network predicting CO concentration on the UCI Air Quality dataset. It combines gradient-based local search with an exact MILP solve, which gives a mathematical certificate instead of an error bar.</p>
-      <p class="links"><a href="https://github.com/huzaifaguru/nn-verification-airquality">code</a><a href="https://huzaifaguru.github.io/nn-verification-airquality/">write-up</a></p>
-    </div>
-
-    <div class="project">
-      <h3>ShiftLens: CCTV as a safety officer</h3>
-      <p class="meta">AMD Developer Hackathon · Gemma 3 vision · vLLM · ROCm on AMD Instinct MI300X</p>
-      <p>Checks sampled CCTV frames against a site's own written safety procedures, groups the hits into timestamped incidents, and writes an incident report with corrective actions. The model can only cite rule IDs that exist in the uploaded SOP. No new hardware, training or labelled data needed.</p>
-      <p class="links"><a href="https://github.com/huzaifaguru/shiftlens">code</a></p>
-    </div>
-
-    <div class="project">
-      <h3>Feed ranking: heap vs. sorting</h3>
-      <p class="meta">CT-363 Design &amp; Analysis of Algorithms, NED · 3-person team · Python · heapq · Matplotlib</p>
-      <p>Simulates engagement-based feed ranking and benchmarks a max-heap priority queue against merge, quick and insertion sort from 100 to 100,000 posts. The question was whether a feed needs a full sort or just the top K posts. Includes an interactive sorting visualizer.</p>
-      <p class="links"><a href="https://github.com/huzaifaguru/feed-ranking-simulator">code</a><a href="https://huzaifaguru.github.io/feed-ranking-simulator/">write-up</a></p>
-    </div>
-
-    <div class="project">
-      <h3>NED attendance tracker</h3>
-      <p class="meta">TypeScript · runs fully in the browser</p>
-      <p>Upload the portal's attendance PDF and see how many classes and labs you can still miss per course while staying above NED's 65% / 75% rules. The PDF never leaves the browser and there's no backend.</p>
-      <p class="links"><a href="https://github.com/huzaifaguru/ned-attendance-tracker">code</a><a href="https://huzaifaguru.github.io/ned-attendance-tracker/">live app</a></p>
-    </div>
-
-    <div class="project">
-      <h3>Nova: AI study chatbot</h3>
-      <p class="meta">Flask · Google Gemini · Server-Sent Events</p>
-      <p>A study and coding assistant with streamed replies, a structured system prompt, saved chats, voice input and output, rate limiting and CI. The API key stays on the backend.</p>
-      <p class="links"><a href="https://github.com/huzaifaguru/AI-chatbot">code</a><a href="https://drive.google.com/file/d/1TR9DkvgVbHYPbYwJ2CjcitE_CSMoFpld/view?usp=drive_link">demo video</a></p>
-    </div>
-
-    <div class="project">
-      <h3>ECHO: quantum mystery investigation</h3>
-      <p class="meta">Entangled Minds Quantathon, NED · Qiskit</p>
-      <p>Used Qiskit simulations to test whether an "experiment" sent a message faster than light through entanglement. It didn't: each side alone always sees 50/50, and teleportation fails without classical bits.</p>
-      <p class="links"><a href="https://github.com/huzaifaguru/echo-quantathon">code</a></p>
-    </div>
-
-    <p class="status">everything else is on <a href="https://github.com/huzaifaguru">github</a></p>
-  </section>
-
-  <section id="about">
-    <p class="section-label">03 — about</p>
-    <p class="about-text">BSCS (AI) student at NED University, Karachi, and former ML intern at FlyRank. I've built fraud detection on IBM LinuxONE, a football forecaster benchmarked against bookmakers, a legal-document pipeline from raw PDFs, and formal verification for a neural network. What ties them together is evaluation: a model has to earn its place over a baseline, and I report it when it doesn't.</p>
-  </section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <div>&copy; 2026 S. M. Huzaifa</div>
-    <div class="flinks">
-      <a href="mailto:mohammadhuzaifa699@gmail.com">email</a>
-      <a href="https://www.linkedin.com/in/syed-mohammad-huzaifa/">linkedin</a>
-      <a href="resume.pdf">resume</a>
-      <a href="https://internship.flyrank.ai/verify/FR-D11-B376D-2F18E?first_name=Syed" class="verified">✓ FlyRank AI Fluency — verified</a>
+  <div class="intro">
+    <h1>Syed Mohammad Huzaifa</h1>
+    <p>I build ML and LLM systems, then check whether they beat a simple baseline. Final-year CS (AI) at NED University, Karachi.</p>
+  </div>
+  <div class="lab">
+    <p class="live"><span id="say">A neural network is training in your browser.</span></p>
+    <dl>
+      <div><dt>Step</dt><dd id="step">0</dd></div>
+      <div><dt>Unseen points correct</dt><dd id="acc">–</dd></div>
+      <div><dt>Baseline guess</dt><dd id="base">–</dd></div>
+    </dl>
+    <div class="ctl">
+      <div role="group" aria-label="Dataset"><button data-set="spiral" aria-pressed="true">Spiral</button><button data-set="rings" aria-pressed="false">Rings</button><button data-set="moons" aria-pressed="false">Moons</button></div>
+      <button id="cls">Click adds <b>blue</b></button>
+      <button id="again">Retrain</button>
     </div>
   </div>
-</footer>
+</header>
 
+<main>
+<section class="score" id="score">
+  <div class="in">
+    <h2>Did it beat the baseline?</h2>
+    <p class="sub">The question I ask of everything I build. Sometimes the answer is no, and I publish that too.</p>
+    <div id="rows"></div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="in">
+    <h2>Selected work</h2>
+
+    <article class="big">
+      <div class="txt">
+        <h3>StepGuard</h3>
+        <p class="meta">Final-year project, in progress. Team of 3. Python, LangGraph, Gemini</p>
+        <p>An AI agent answers in steps. When one step is wrong, every later step builds on it and the answer still sounds confident. StepGuard checks each step against its evidence and finds the first wrong one.</p>
+        <p>I built the pipeline that injects errors for testing, the per-error evaluation and the two-annotator labelling tools.</p>
+      </div>
+      <div class="chain" aria-label="Example of an agent run with a wrong step">
+        <p class="q">Are the Badshahi Mosque and the Faisal Mosque in the same city?</p>
+        <ol id="chain">
+          <li><b>Plan</b><span>Find the city of each mosque, then compare.</span></li>
+          <li><b>Retrieve</b><span>Badshahi Mosque: Lahore. Faisal Mosque: Islamabad.</span></li>
+          <li><b>Reason</b><span>Both mosques are in Lahore.</span></li>
+          <li><b>Answer</b><span>Yes, the same city.</span></li>
+        </ol>
+        <button id="check">Check the steps</button>
+        <p id="verdict" aria-live="polite">The agent sounds sure. Which step went wrong?</p>
+      </div>
+    </article>
+
+    <article>
+      <a class="shot" href="https://youtu.be/wgZrbunfb3k"><img src="img/ironshield.webp" width="990" height="500" loading="lazy" alt="IronShield dashboard with held payments and a graph of linked mule accounts"></a>
+      <div class="txt">
+        <h3>IronShield</h3>
+        <p class="meta">IBM Z Datathon 2026, team lead. XGBoost, TreeSHAP, LinuxONE</p>
+        <p>Scores a payment before the money moves, flags rings of mule accounts and explains each alert in plain English.</p>
+        <p><strong>96.3% precision, 92.1% recall, 0.087 ms</strong> median decision. The data is synthetic, so this shows the system works, not how it would do at a real bank.</p>
+        <p class="links"><a href="https://youtu.be/wgZrbunfb3k">Watch the demo</a><a href="https://github.com/huzaifaguru/ironshield">Code</a></p>
+      </div>
+    </article>
+
+    <article class="flip">
+      <a class="shot" href="https://github.com/maazrehman99/techfest-face"><img src="img/face.webp" width="1100" height="932" loading="lazy" alt="Face recognition demo page asking: Are you in our database?"></a>
+      <div class="txt">
+        <h3>Face recognition for Pakistani faces</h3>
+        <p class="meta">Runner-up of 50 teams, NED CSIT TechFest '26. Team of 3. SCRFD, ArcFace</p>
+        <p>Finds every face in a photo and names it, or says "Unknown". Runs offline on a laptop CPU.</p>
+        <p><strong>2.9% equal error rate</strong> on 40 people the model never saw. We fine-tuned it too. That didn't clearly help, so we kept the original.</p>
+        <p class="links"><a href="https://github.com/maazrehman99/techfest-face">Code and report</a></p>
+      </div>
+    </article>
+
+    <article>
+      <a class="shot" href="https://huzaifaguru.github.io/pk-judgment-analytics/"><img src="img/judgments.webp" width="1180" height="860" loading="lazy" alt="Judgment Analytics dashboard with filters over 1,041 Supreme Court cases"></a>
+      <div class="txt">
+        <h3>Supreme Court judgment analytics</h3>
+        <p class="meta">Python, pdfplumber, Pandas, scikit-learn</p>
+        <p>Turned about 1,200 judgment PDFs into a searchable table of 25 fields, with a dashboard and similar-case search.</p>
+        <p>My first version scored 94%. Then I found it was only guessing the most common outcome, so I rebuilt it.</p>
+        <p class="links"><a href="https://huzaifaguru.github.io/pk-judgment-analytics/">Open the dashboard</a><a href="https://github.com/huzaifaguru/pk-judgment-analytics">Code</a></p>
+      </div>
+    </article>
+
+    <article class="flip">
+      <a class="shot" href="https://huzaifaguru.github.io/fairload/"><img src="img/fairload.webp" width="1300" height="731" loading="lazy" alt="FairLoad planner with a map of food pantry sites and shipment controls"></a>
+      <div class="txt">
+        <h3>FairLoad</h3>
+        <p class="meta">DataNova 2026, team project. Linear programming, HiGHS, React</p>
+        <p>Plans where donated food goes each week. Break a truck or force a shipment, and the plan re-solves in your browser and shows what that cost.</p>
+        <p class="links"><a href="https://huzaifaguru.github.io/fairload/">Try it</a><a href="https://github.com/huzaifaguru/fairload">Code</a></p>
+      </div>
+    </article>
+
+    <h2 class="more">More projects</h2>
+    <ul class="list" id="list"></ul>
+  </div>
+</section>
+
+<section class="exp" id="experience">
+  <div class="in">
+    <h2>Experience</h2>
+    <div class="job"><div><h3>XICTEK Systems</h3><p class="meta">AI/ML Intern<br>Oct to Nov 2026, remote</p></div>
+      <div><p>Built the AI service for HisabDo, an assistant for small businesses: chat over business data in English and Roman Urdu, and document search that cites the file and page. Python, FastAPI, Groq and Gemini.</p><p>Wrote 636 automated tests and cut vector search from 1,168 ms to 334 ms.</p></div></div>
+    <div class="job"><div><h3>FlyRank</h3><p class="meta">Machine Learning Intern<br>Jul to Aug 2026, remote</p></div>
+      <div><p>Looked for web pages that keep their search rank but lose clicks. I tested four models against a hand-written rule on 8,825 pages, split by client to avoid leakage.</p><p>None beat the rule at the top 50. The models did reach 44 of 6,053 low-volume pages the rule could not see.</p><p class="links"><a href="https://huzaifaguru.github.io/flyrank-ml-internship/">Read the study</a></p></div></div>
+    <div class="job"><div><h3>Karachi Development Authority</h3><p class="meta">Computer Science Intern<br>Feb to Mar 2026, Karachi</p></div>
+      <div><p>Worked with the IT staff on documentation, data management and department software.</p></div></div>
+    <div class="job"><div><h3>NED University</h3><p class="meta">BS Computer Science (AI)<br>2023 to 2027</p></div>
+      <div><p><strong>Models:</strong> PyTorch, scikit-learn, XGBoost, SHAP, Pandas, DuckDB</p><p><strong>LLM apps:</strong> RAG, vector search, LangGraph, Groq and Gemini APIs, evaluation</p><p><strong>Building:</strong> Python, C/C++, JavaScript, SQL, FastAPI, Flask, Pytest, GitHub Actions</p></div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="in">
+    <h2>Hiring for ML or AI?</h2>
+    <p>I'm open to internships and entry-level roles, in Karachi or remote.</p>
+    <a class="mail" href="mailto:mohammadhuzaifa699@gmail.com">mohammadhuzaifa699@gmail.com</a>
+    <p class="links"><a href="https://www.linkedin.com/in/syed-mohammad-huzaifa/">LinkedIn</a><a href="https://github.com/huzaifaguru">GitHub</a><a href="resume.pdf">Resume</a></p>
+  </div>
+</section>
+</main>
+<script src="app.js"></script>
 </body>
 </html>
