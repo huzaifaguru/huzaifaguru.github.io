@@ -1,35 +1,6 @@
 'use strict';
 const $ = s => document.querySelector(s);
 
-/* ---------- Scoreboard ---------- */
-const rows = [
-  ['Face alignment', 'Error rate, lower is better', 'Without it', 25.4, '25.4%', 'With it', 2.9, '2.9%', 'Yes', 'yes'],
-  ['HisabDo vector search', 'Time per search, lower is better', 'Before', 1168, '1,168 ms', 'After', 334, '334 ms', 'Yes', 'yes'],
-  ['FlyRank page ranking', 'Precision in the top 50, higher is better', 'Simple rule', .92, '0.92', 'Best model', .92, '0.92', 'Tied', 'tie'],
-  ['Premier League forecast', 'Log loss on 1,140 matches, lower is better', 'Bookmaker', .966, '0.966', 'Best model', .976, '0.976', 'No', 'no']
-];
-$('#rows').innerHTML = rows.map(([n, m, bl, b, bt, ml, v, vt, out, c]) => {
-  const top = Math.max(b, v), w = x => `calc((100% - 84px) * ${(x / top).toFixed(3)})`;
-  return `<div class="row ${c}"><div><h3>${n}</h3><p class="meta">${m}</p></div><div>
-  <div class="bar"><span>${bl}</span><div><i style="width:${w(b)}"></i><b>${bt}</b></div></div>
-  <div class="bar me"><span>${ml}</span><div><i style="width:${w(v)}"></i><b>${vt}</b></div></div></div><div class="out">${out}</div></div>`;
-}).join('');
-
-/* ---------- More projects ---------- */
-const G = 'https://github.com/huzaifaguru/', P = 'https://huzaifaguru.github.io/';
-const more = [
-  ['Premier League predictor', 'Trained on 26 seasons and compared with the bookmakers. An Elo rating alone gets close to the full 65-input model.', 'premier-league-match-predictor', 'https://premier-league-match-predictor-b.streamlit.app/'],
-  ['Glance', 'Chrome extension that describes images for screen reader users. Private pages never leave the computer.', 'glance-hybrid-ai', P + 'glance-hybrid-ai/'],
-  ['Neural network verification', 'Proves the range a network\'s output can take, using an exact solver. Team of 3.', 'nn-verification-airquality', P + 'nn-verification-airquality/'],
-  ['ShiftLens', 'Checks CCTV frames against a site\'s own safety rules with a vision model on AMD GPUs.', 'shiftlens'],
-  ['ECHO', 'Solo entry in a quantum computing contest. Qiskit circuits show that entanglement can\'t send a message.', 'echo-quantathon'],
-  ['NED attendance tracker', 'Upload the portal PDF and see how many classes you can still miss. It stays in your browser.', 'ned-attendance-tracker', P + 'ned-attendance-tracker/'],
-  ['Feed ranking simulator', 'Does a social feed need a full sort, or only the top posts? Benchmarked up to 100,000 posts. Team of 3.', 'feed-ranking-simulator', P + 'feed-ranking-simulator/'],
-  ['Nova study chatbot', 'Flask and Gemini, with streamed replies, saved chats and voice.', 'AI-chatbot', 'https://drive.google.com/file/d/1TR9DkvgVbHYPbYwJ2CjcitE_CSMoFpld/view']
-];
-$('#list').innerHTML = more.map(([n, d, r, live]) =>
-  `<li><h3>${n}</h3><p>${d}</p><p class="links">${live ? `<a href="${live}" aria-label="Open ${n}">Open</a>` : ''}<a href="${G + r}" aria-label="${n} code">Code</a></p></li>`).join('');
-
 /* ---------- StepGuard example ---------- */
 {
   const li = [...document.querySelectorAll('#chain li')], btn = $('#check'), v = $('#verdict');
@@ -57,8 +28,8 @@ $('#list').innerHTML = more.map(([n, d, r, live]) =>
   const cv = $('#field'), cx = cv.getContext('2d'), low = document.createElement('canvas'), lx = low.getContext('2d');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const H = 12, MAX = 2400, NP = 3 * H + H * (H + 1) + H + 1;
-  const B = [29, 59, 209], R = [207, 58, 20];
-  let W = 0, Ht = 0, img, pts = [], w, m, s2, g = new Float64Array(NP), t = 0, kind = 'spiral', add = 1, seen = true, frame = 0;
+  const B = [37, 52, 84], R = [18, 26, 43];
+  let W = 0, Ht = 0, img, pts = [], w, m, s2, g = new Float64Array(NP), t = 0, kind = 'spiral', seen = true, frame = 0;
   const a1 = new Float64Array(H), a2 = new Float64Array(H), d1 = new Float64Array(H), d2 = new Float64Array(H);
   const O2 = 3 * H, O3 = O2 + H * (H + 1);
 
@@ -113,7 +84,7 @@ $('#list').innerHTML = more.map(([n, d, r, live]) =>
   /* data space to screen: points sit right of the name, or below it on phones */
   const view = () => {
     const lab = $('.lab').offsetHeight, free = Ht - lab;
-    if (W > 820) return { cx: W * .73, cy: free * .53, k: Math.min(W * .22, free * .38) / 2.2 };
+    if (W > 900) return { cx: W * .73, cy: free * .53, k: Math.min(W * .22, free * .38) / 2.2 };
     const top = $('.intro').offsetTop + $('.intro').offsetHeight;
     return { cx: W / 2, cy: (top + free) / 2, k: Math.min(W * .42, (free - top) * .45) / 2.2 };
   };
@@ -135,19 +106,13 @@ $('#list').innerHTML = more.map(([n, d, r, live]) =>
     cx.drawImage(low, 0, 0, W, Ht);
     for (const p of pts) {
       cx.beginPath(); cx.arc(v.cx + p.x * v.k, v.cy + p.y * v.k, p.test ? 4 : 5.5, 0, 6.284);
-      cx.fillStyle = p.c ? '#9fb4ff' : '#ffc09a'; cx.strokeStyle = '#12141c'; cx.lineWidth = 1.5;
+      cx.fillStyle = p.c ? '#8398be' : '#b9a274'; cx.strokeStyle = '#121a2b'; cx.lineWidth = 1.5;
       cx.fill(); cx.stroke();
     }
   }
   function stats() {
-    let ok = 0, n = 0, blue = 0, tr = 0;
-    for (const p of pts) if (!p.test) { tr++; blue += p.c; }
-    const guess = blue * 2 >= tr ? 1 : 0; let bs = 0;
-    for (const p of pts) if (p.test) { n++; ok += (forward(p.x, p.y) > .5 ? 1 : 0) === p.c; bs += p.c === guess; }
-    $('#step').textContent = t.toLocaleString('en');
-    $('#acc').textContent = Math.round(ok / n * 100) + '%'; $('#base').textContent = Math.round(bs / n * 100) + '%';
-    $('#say').textContent = t >= MAX ? 'Trained. Click to add points and it learns again.'
-      : 'A neural network is training in your browser.';
+    $('#say').textContent = t >= MAX ? 'Trained. Click anywhere to add points and it learns again.'
+      : 'A small neural network is learning to separate these points.';
   }
   function loop() {
     if (seen && !document.hidden && t < MAX) {
@@ -158,6 +123,7 @@ $('#list').innerHTML = more.map(([n, d, r, live]) =>
   }
   cv.addEventListener('click', e => {
     const r = cv.getBoundingClientRect(), v = view();
+    const add = forward((e.clientX - r.left - v.cx) / v.k, (e.clientY - r.top - v.cy) / v.k) > .5 ? 0 : 1; // the opposite group, so the boundary has to move
     for (let i = 0; i < 5; i++) pts.push({ x: (e.clientX - r.left - v.cx) / v.k + noise(.14), y: (e.clientY - r.top - v.cy) / v.k + noise(.14), c: add, test: false });
     t = Math.min(t, MAX - 900);
     if (calm) while (t < MAX) train();
@@ -167,7 +133,6 @@ $('#list').innerHTML = more.map(([n, d, r, live]) =>
     document.querySelectorAll('[data-set]').forEach(o => o.setAttribute('aria-pressed', o === b));
     kind = b.dataset.set; data(); init();
   });
-  $('#cls').onclick = () => { add = 1 - add; $('#cls b').textContent = add ? 'blue' : 'orange'; };
   $('#again').onclick = () => { data(); init(); };
   new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(cv);
   data(); size(); init(); stats();

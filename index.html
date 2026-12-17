@@ -3,68 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Syed Mohammad Huzaifa, ML and AI engineer</title>
-<meta name="description" content="Final-year CS (AI) student at NED University, Karachi. I build ML and LLM systems and test them against a baseline.">
-<meta property="og:title" content="Syed Mohammad Huzaifa, ML and AI engineer">
-<meta property="og:description" content="ML and LLM systems, tested against a baseline. Final-year CS (AI), NED University, Karachi.">
+<title>Syed Mohammad Huzaifa, Machine Learning Engineer</title>
+<meta name="description" content="Machine Learning Engineer in Karachi. LLM applications, computer vision and applied ML. Final-year CS (AI) at NED University.">
+<meta property="og:title" content="Syed Mohammad Huzaifa, Machine Learning Engineer">
+<meta property="og:description" content="LLM applications, computer vision and applied ML. Projects, code and live demos.">
 <meta property="og:image" content="https://huzaifaguru.github.io/img/og.png">
 <meta property="og:url" content="https://huzaifaguru.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1d3bd1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d3bd1'/%3E%3Cpath d='M32 0v32H10C22 24 8 12 22 0z' fill='%23cf3a14'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#121a2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121a2b'/%3E%3Cpath d='M9 7v18M23 7v18M9 16h14' stroke='%23b9a274' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
 
 <header class="hero" id="top">
-  <canvas id="field" aria-label="A small neural network learning to separate blue and orange points. Click to add points."></canvas>
+  <canvas id="field" aria-label="A small neural network learning to separate two groups of points. Click to add points."></canvas>
   <nav aria-label="Main">
-    <a class="logo" href="#top">huzaifa</a>
+    <a class="logo" href="#top">Huzaifa</a>
     <div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="resume.pdf">Resume</a></div>
   </nav>
   <div class="intro">
     <h1>Syed Mohammad Huzaifa</h1>
-    <p>I build ML and LLM systems, then check whether they beat a simple baseline. Final-year CS (AI) at NED University, Karachi.</p>
+    <p>Machine Learning Engineer</p>
   </div>
   <div class="lab">
-    <p class="live"><span id="say">A neural network is training in your browser.</span></p>
-    <dl>
-      <div><dt>Step</dt><dd id="step">0</dd></div>
-      <div><dt>Unseen points correct</dt><dd id="acc">–</dd></div>
-      <div><dt>Baseline guess</dt><dd id="base">–</dd></div>
-    </dl>
+    <p id="say">A small neural network is learning to separate these points.</p>
     <div class="ctl">
-      <div role="group" aria-label="Dataset"><button data-set="spiral" aria-pressed="true">Spiral</button><button data-set="rings" aria-pressed="false">Rings</button><button data-set="moons" aria-pressed="false">Moons</button></div>
-      <button id="cls">Click adds <b>blue</b></button>
-      <button id="again">Retrain</button>
+      <div role="group" aria-label="Pattern"><button data-set="spiral" aria-pressed="true">Spiral</button><button data-set="rings" aria-pressed="false">Rings</button><button data-set="moons" aria-pressed="false">Moons</button></div>
+      <button id="again">Start again</button>
     </div>
   </div>
 </header>
 
 <main>
-<section class="score" id="score">
-  <div class="in">
-    <h2>Did it beat the baseline?</h2>
-    <p class="sub">The question I ask of everything I build. Sometimes the answer is no, and I publish that too.</p>
-    <div id="rows"></div>
-  </div>
-</section>
-
 <section class="work" id="work">
   <div class="in">
     <h2>Selected work</h2>
+    <ul class="index" aria-label="Jump to a project">
+      <li><a href="#stepguard">StepGuard</a></li><li><a href="#face">Face recognition</a></li><li><a href="#ironshield">IronShield</a></li><li><a href="#vit">Vision Transformer paper</a></li><li><a href="#meter">Inside the Meter</a></li><li><a href="#parking">Smart Parking</a></li><li><a href="#judgments">Supreme Court judgments</a></li><li><a href="#fairload">FairLoad</a></li><li><a href="#nnverify">Network verification</a></li><li><a href="#glance">Glance</a></li>
+    </ul>
 
-    <article class="big">
-      <div class="txt">
-        <h3>StepGuard</h3>
-        <p class="meta">Final-year project, in progress. Team of 3. Python, LangGraph, Gemini</p>
-        <p>An AI agent answers in steps. When one step is wrong, every later step builds on it and the answer still sounds confident. StepGuard checks each step against its evidence and finds the first wrong one.</p>
-        <p>I built the pipeline that injects errors for testing, the per-error evaluation and the two-annotator labelling tools.</p>
-      </div>
+    <article id="stepguard">
       <div class="chain" aria-label="Example of an agent run with a wrong step">
         <p class="q">Are the Badshahi Mosque and the Faisal Mosque in the same city?</p>
         <ol id="chain">
@@ -76,53 +59,118 @@
         <button id="check">Check the steps</button>
         <p id="verdict" aria-live="polite">The agent sounds sure. Which step went wrong?</p>
       </div>
-    </article>
-
-    <article>
-      <a class="shot" href="https://youtu.be/wgZrbunfb3k"><img src="img/ironshield.webp" width="990" height="500" loading="lazy" alt="IronShield dashboard with held payments and a graph of linked mule accounts"></a>
       <div class="txt">
-        <h3>IronShield</h3>
-        <p class="meta">IBM Z Datathon 2026, team lead. XGBoost, TreeSHAP, LinuxONE</p>
-        <p>Scores a payment before the money moves, flags rings of mule accounts and explains each alert in plain English.</p>
-        <p><strong>96.3% precision, 92.1% recall, 0.087 ms</strong> median decision. The data is synthetic, so this shows the system works, not how it would do at a real bank.</p>
-        <p class="links"><a href="https://youtu.be/wgZrbunfb3k">Watch the demo</a><a href="https://github.com/huzaifaguru/ironshield">Code</a></p>
+        <h3>StepGuard</h3>
+        <p class="meta">Final-year project, in progress<br>Team of three</p>
+        <p>Checks each step of an AI agent against its evidence and finds the first wrong one, so it can be repaired before the answer goes out.</p>
+        <p>I built the error-injection pipeline, the per-error evaluation and the labelling tools.</p>
+        <p class="tools">Python, LangGraph, Gemini</p>
       </div>
     </article>
 
-    <article class="flip">
-      <a class="shot" href="https://github.com/maazrehman99/techfest-face"><img src="img/face.webp" width="1100" height="932" loading="lazy" alt="Face recognition demo page asking: Are you in our database?"></a>
+    <article id="face">
+      <img src="img/face.webp" width="1600" height="760" loading="lazy" alt="Three stages: five landmarks found on a tilted face, the face aligned, and its embedding compared with the database. Error is 25.4% without alignment and 2.9% with it.">
       <div class="txt">
-        <h3>Face recognition for Pakistani faces</h3>
-        <p class="meta">Runner-up of 50 teams, NED CSIT TechFest '26. Team of 3. SCRFD, ArcFace</p>
-        <p>Finds every face in a photo and names it, or says "Unknown". Runs offline on a laptop CPU.</p>
-        <p><strong>2.9% equal error rate</strong> on 40 people the model never saw. We fine-tuned it too. That didn't clearly help, so we kept the original.</p>
+        <h3>Face recognition</h3>
+        <p class="meta">Runner-up of 50 teams, NED CSIT TechFest '26<br>Team of three</p>
+        <p>Finds every face in a photo and names it, or says "Unknown". Tuned for Pakistani faces and runs offline on a laptop CPU.</p>
+        <p>Equal error rate of <strong>2.9%</strong> on 40 people it had never seen.</p>
+        <p class="tools">Python, PyTorch, ArcFace, ONNX</p>
         <p class="links"><a href="https://github.com/maazrehman99/techfest-face">Code and report</a></p>
       </div>
     </article>
 
-    <article>
-      <a class="shot" href="https://huzaifaguru.github.io/pk-judgment-analytics/"><img src="img/judgments.webp" width="1180" height="860" loading="lazy" alt="Judgment Analytics dashboard with filters over 1,041 Supreme Court cases"></a>
+    <article id="ironshield">
+      <img src="img/ironshield.webp" width="1600" height="760" loading="lazy" alt="Payment graph with many senders paying one mule account that forwards the money. 96.3% of alerts were real fraud, 92.1% of fraud was caught, 0.087 ms median decision, 19 of 19 mule rings found.">
       <div class="txt">
-        <h3>Supreme Court judgment analytics</h3>
-        <p class="meta">Python, pdfplumber, Pandas, scikit-learn</p>
-        <p>Turned about 1,200 judgment PDFs into a searchable table of 25 fields, with a dashboard and similar-case search.</p>
-        <p>My first version scored 94%. Then I found it was only guessing the most common outcome, so I rebuilt it.</p>
+        <h3>IronShield</h3>
+        <p class="meta">IBM Z Datathon 2026<br>Team lead, team of four</p>
+        <p>Scores a payment before the money moves, flags rings of mule accounts and explains each alert in plain English.</p>
+        <p>Measured on IBM LinuxONE with synthetic payments.</p>
+        <p class="tools">XGBoost, TreeSHAP, FastAPI, LinuxONE</p>
+        <p class="links"><a href="https://youtu.be/wgZrbunfb3k">Watch the demo</a><a href="https://github.com/huzaifaguru/ironshield">Code</a></p>
+      </div>
+    </article>
+
+    <article id="vit">
+      <img src="img/vit.webp" width="1600" height="760" loading="lazy" alt="Test accuracy over 100 epochs on CIFAR-10. The mimetic start ends at 88.87% and the default start at 85.13%.">
+      <div class="txt">
+        <h3>Vision Transformer paper, rebuilt</h3>
+        <p class="meta">Mimetic initialization, ICML 2023<br>Team of three</p>
+        <p>The paper has no official code, so we wrote the 5.3M-parameter transformer, the initialization and the training loop from scratch.</p>
+        <p>Accuracy rose from 85.13% to <strong>88.87%</strong>, 79% of the gain the paper reports.</p>
+        <p class="tools">PyTorch, CIFAR-10, mixed precision</p>
+        <p class="links"><a href="https://github.com/ZainDev04/mimetic-init-vit">Code and report</a></p>
+      </div>
+    </article>
+
+    <article id="meter">
+      <img src="img/meter.webp" width="1600" height="760" loading="lazy" alt="One day of a home's electricity use, split by the network into air conditioner, refrigerator, clothes dryer and furnace fan.">
+      <div class="txt">
+        <h3>Inside the Meter</h3>
+        <p class="meta">Neural networks course project<br>Group leader, team of four</p>
+        <p>Takes one electricity reading for a whole home and works out which appliances are running, minute by minute, on real data from Austin.</p>
+        <p>A 1D-CNN with a GRU averaged <strong>25 W</strong> of error per appliance on held-out weeks. A plain network averaged 38 W.</p>
+        <p class="tools">PyTorch, CNN, GRU, Three.js</p>
+        <p class="links"><a href="https://inside-the-meter.vercel.app/">Open the 3D demo</a></p>
+      </div>
+    </article>
+
+    <article id="parking">
+      <img src="img/parking.webp" width="1600" height="760" loading="lazy" alt="A campus car park with student, staff and visitor bays, beside a list explaining why one driver was refused: the bay only fits a car and she rides a motorbike.">
+      <div class="txt">
+        <h3>Smart Parking</h3>
+        <p class="meta">Knowledge representation course project<br>Team of four</p>
+        <p>Decides who may park on campus and which bay they get. When it refuses someone, it names the exact fact that was missing.</p>
+        <p>I worked on the problem design, the knowledge frames and the parking session script.</p>
+        <p class="tools">Python, Prolog, OWL, Three.js</p>
+        <p class="links"><a href="https://smart-parking-krr.vercel.app/">Open the 3D demo</a><a href="https://github.com/ZainDev04/smart-parking-krr">Code</a></p>
+      </div>
+    </article>
+
+    <article id="judgments">
+      <img src="img/judgments.webp" width="1600" height="760" loading="lazy" alt="1,041 marks, one for each Supreme Court case: 518 civil, 200 criminal and 322 unclassified.">
+      <div class="txt">
+        <h3>Supreme Court judgments</h3>
+        <p class="meta">Data extraction and analysis</p>
+        <p>Turns about 1,200 judgment PDFs into a searchable table, with a dashboard and similar-case search.</p>
+        <p class="tools">Python, pdfplumber, Pandas, scikit-learn</p>
         <p class="links"><a href="https://huzaifaguru.github.io/pk-judgment-analytics/">Open the dashboard</a><a href="https://github.com/huzaifaguru/pk-judgment-analytics">Code</a></p>
       </div>
     </article>
 
-    <article class="flip">
-      <a class="shot" href="https://huzaifaguru.github.io/fairload/"><img src="img/fairload.webp" width="1300" height="731" loading="lazy" alt="FairLoad planner with a map of food pantry sites and shipment controls"></a>
+    <article id="fairload">
+      <img src="img/fairload.webp" width="1600" height="760" loading="lazy" alt="Map of two food bank hubs in Delaware and the areas they serve, beside four disruptions that can be tested.">
       <div class="txt">
         <h3>FairLoad</h3>
-        <p class="meta">DataNova 2026, team project. Linear programming, HiGHS, React</p>
-        <p>Plans where donated food goes each week. Break a truck or force a shipment, and the plan re-solves in your browser and shows what that cost.</p>
+        <p class="meta">DataNova 2026<br>Team project</p>
+        <p>Plans where donated food goes each week. Break a truck or force a shipment, and the plan re-solves and shows what that cost.</p>
+        <p class="tools">Linear programming, HiGHS, React</p>
         <p class="links"><a href="https://huzaifaguru.github.io/fairload/">Try it</a><a href="https://github.com/huzaifaguru/fairload">Code</a></p>
       </div>
     </article>
 
-    <h2 class="more">More projects</h2>
-    <ul class="list" id="list"></ul>
+    <article id="nnverify">
+      <img src="img/nnverify.webp" width="1600" height="760" loading="lazy" alt="A region of inputs passes through a neural network, and the output is proven to stay between 1.480 and 3.934 mg per cubic metre.">
+      <div class="txt">
+        <h3>Neural network verification</h3>
+        <p class="meta">Machine learning course project<br>Team of three</p>
+        <p>Proves the range a model's output can take for every input in a region, using the SHERLOCK algorithm and an exact solver.</p>
+        <p class="tools">PyTorch, PuLP, mixed-integer programming</p>
+        <p class="links"><a href="https://huzaifaguru.github.io/nn-verification-airquality/">Read the write-up</a><a href="https://github.com/huzaifaguru/nn-verification-airquality">Code</a></p>
+      </div>
+    </article>
+
+    <article id="glance">
+      <img src="img/glance.webp" width="1600" height="760" loading="lazy" alt="An image with no description is routed two ways: private pages stay on the computer, public pages may use the cloud.">
+      <div class="txt">
+        <h3>Glance</h3>
+        <p class="meta">BuildHybridAI 2026</p>
+        <p>A Chrome extension that describes images for screen reader users. Images on private pages never leave the computer.</p>
+        <p class="tools">JavaScript, Gemini Nano, Firebase</p>
+        <p class="links"><a href="https://huzaifaguru.github.io/glance-hybrid-ai/">See how it works</a><a href="https://github.com/huzaifaguru/glance-hybrid-ai">Code</a></p>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -130,9 +178,9 @@
   <div class="in">
     <h2>Experience</h2>
     <div class="job"><div><h3>XICTEK Systems</h3><p class="meta">AI/ML Intern<br>Oct to Nov 2026, remote</p></div>
-      <div><p>Built the AI service for HisabDo, an assistant for small businesses: chat over business data in English and Roman Urdu, and document search that cites the file and page. Python, FastAPI, Groq and Gemini.</p><p>Wrote 636 automated tests and cut vector search from 1,168 ms to 334 ms.</p></div></div>
+      <div><p>Built the AI service for HisabDo, an assistant for small businesses: chat over business data in English and Roman Urdu, and document search that cites the file and page.</p><p>Wrote 636 automated tests and made vector search three times faster, from 1,168 ms to 334 ms.</p></div></div>
     <div class="job"><div><h3>FlyRank</h3><p class="meta">Machine Learning Intern<br>Jul to Aug 2026, remote</p></div>
-      <div><p>Looked for web pages that keep their search rank but lose clicks. I tested four models against a hand-written rule on 8,825 pages, split by client to avoid leakage.</p><p>None beat the rule at the top 50. The models did reach 44 of 6,053 low-volume pages the rule could not see.</p><p class="links"><a href="https://huzaifaguru.github.io/flyrank-ml-internship/">Read the study</a></p></div></div>
+      <div><p>Built four models to find web pages that rank well but lose clicks, using DuckDB on a 79M-row dataset and splitting by client to avoid leakage.</p><p>They matched a strong hand-written rule at 0.92 precision in the top 50, and found 44 low-volume pages the rule could not see.</p><p class="links"><a href="https://huzaifaguru.github.io/flyrank-ml-internship/">Read the study</a></p></div></div>
     <div class="job"><div><h3>Karachi Development Authority</h3><p class="meta">Computer Science Intern<br>Feb to Mar 2026, Karachi</p></div>
       <div><p>Worked with the IT staff on documentation, data management and department software.</p></div></div>
     <div class="job"><div><h3>NED University</h3><p class="meta">BS Computer Science (AI)<br>2023 to 2027</p></div>
@@ -142,13 +190,13 @@
 
 <section class="contact" id="contact">
   <div class="in">
-    <h2>Hiring for ML or AI?</h2>
-    <p>I'm open to internships and entry-level roles, in Karachi or remote.</p>
+    <h2>Contact</h2>
+    <p>I'm open to ML and AI internships and entry-level roles, in Karachi or remote.</p>
     <a class="mail" href="mailto:mohammadhuzaifa699@gmail.com">mohammadhuzaifa699@gmail.com</a>
     <p class="links"><a href="https://www.linkedin.com/in/syed-mohammad-huzaifa/">LinkedIn</a><a href="https://github.com/huzaifaguru">GitHub</a><a href="resume.pdf">Resume</a></p>
   </div>
 </section>
 </main>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
