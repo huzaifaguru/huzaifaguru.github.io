@@ -140,3 +140,12 @@ const $ = s => document.querySelector(s);
   if (document.fonts) document.fonts.ready.then(size);
   if (!calm) loop();
 }
+
+document.querySelectorAll('.play').forEach(b => b.addEventListener('click', () => {
+  const f = document.createElement('iframe');
+  f.src = b.dataset.video;
+  f.title = 'Face recognition walkthrough video';
+  f.allow = 'autoplay; fullscreen; encrypted-media';
+  f.allowFullscreen = true;
+  b.parentElement.replaceChildren(f);
+}));
